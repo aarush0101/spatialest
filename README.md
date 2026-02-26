@@ -1,50 +1,76 @@
-# React + TypeScript + Vite
+# Spatialest
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Calendly/Cal.com for Maps** — A developer-first location platform that turns map data into explainable, privacy-first location decisions.
 
-Currently, two official plugins are available:
+Live demo: [https://location-decision-app-m0sot9rl.devinapps.com](https://location-decision-app-m0sot9rl.devinapps.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What It Does
 
-## Expanding the ESLint configuration
+Enter multiple starting locations, and Spatialest finds the optimal meeting point where everyone arrives fairly — with transparent scoring, interactive maps, and shareable links (no sign-up required to view).
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Features
 
-- Configure the top-level `parserOptions` property like this:
+- **Spatiotemporal Decision Engine** — Weiszfeld algorithm computes the weighted geometric median, generates candidate points, and scores each on efficiency (40%), fairness (40%), and convenience (20%)
+- **Interactive Map** — MapLibre GL + OpenStreetMap tiles with markers, route visualization, and popups
+- **Geocoding** — Address autocomplete via Nominatim (OpenStreetMap)
+- **Shareable Artifacts** — Generate Calendly-style links anyone can open, no sign-up required
+- **Explainable Decisions** — Every recommendation shows transparent scoring factors and reasoning
+- **Privacy-First** — All computation is client-side. No data sent to any server. Shared links encode only minimal coordinates
+- **Multi-Mode** — Driving, cycling, and walking with realistic speed/distance estimates
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Tech Stack
+
+- **Frontend:** React 18 + TypeScript + Vite
+- **Styling:** Tailwind CSS + shadcn/ui patterns
+- **Maps:** MapLibre GL JS + OpenStreetMap raster tiles
+- **Geocoding:** Nominatim (OpenStreetMap)
+- **Routing:** Client-side estimation with Haversine + road distance factors
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Build for production
+npm run build
+
+# Lint
+npm run lint
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Project Structure
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
 ```
+src/
+  lib/
+    engine.ts       # Spatiotemporal Decision Engine (Weiszfeld, scoring)
+    geocoding.ts    # Nominatim geocoding service
+    storage.ts      # Shareable artifact encoding/decoding
+    types.ts        # Core TypeScript interfaces
+    colors.ts       # Origin marker color palette
+  components/
+    map/            # MapLibre GL map component
+    planner/        # Location inputs, decision panel
+    shared/         # Navbar, Footer
+    ui/             # Button, Card, Input, Badge
+  pages/
+    LandingPage.tsx # Product landing page
+    PlannerPage.tsx # Meeting point finder
+    SharePage.tsx   # Shareable artifact viewer
+    AboutPage.tsx   # How it works / architecture
+```
+
+## Use Cases
+
+- **Real Estate** — Plan multi-property visits with minimal driving
+- **Meetings** — Find where all parties arrive simultaneously and fairly
+- **Logistics** — Route vehicles accounting for driver welfare
+- **Field Trips** — Keep groups together with adaptive pacing
+
+## License
+
+MIT
