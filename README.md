@@ -1,3 +1,5 @@
+dated 27th February 2026.
+
 # Spatialest
 
 **Calendly/Cal.com for Maps** — A developer-first location platform that turns map data into explainable, privacy-first location decisions.
